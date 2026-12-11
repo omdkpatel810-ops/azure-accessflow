@@ -1,0 +1,4 @@
+AccessFlow_CL
+| where Action == "sweep"
+| summarize LastSweep = max(TimeGenerated)
+| where isnull(LastSweep) or LastSweep < ago(20m)

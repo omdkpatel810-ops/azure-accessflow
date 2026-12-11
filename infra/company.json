@@ -1,0 +1,71 @@
+{
+  "company": "Northwind Outfitters",
+  "upn_domain": "northwind.example.com",
+  "apps": {
+    "pos": {
+      "name": "Point of Sale",
+      "roles": {
+        "cashier": "app-pos-cashier",
+        "manager": "app-pos-manager"
+      }
+    },
+    "scheduling": {
+      "name": "Scheduling",
+      "roles": {
+        "staff": "app-scheduling-staff",
+        "manager": "app-scheduling-manager"
+      }
+    },
+    "inventory": {
+      "name": "Inventory",
+      "roles": {
+        "viewer": "app-inventory-viewer",
+        "editor": "app-inventory-editor"
+      }
+    },
+    "finance": {
+      "name": "Finance",
+      "roles": {
+        "viewer": "app-finance-viewer",
+        "analyst": "app-finance-analyst",
+        "admin": "app-finance-admin"
+      }
+    },
+    "payroll": {
+      "name": "Payroll",
+      "roles": {
+        "clerk": "app-payroll-clerk",
+        "admin": "app-payroll-admin"
+      }
+    },
+    "hr-portal": {
+      "name": "HR portal",
+      "roles": {
+        "employee": "app-hr-portal-employee",
+        "partner": "app-hr-portal-partner"
+      }
+    }
+  },
+  "groups": [
+    "app-pos-cashier",
+    "app-pos-manager",
+    "app-scheduling-staff",
+    "app-scheduling-manager",
+    "app-inventory-viewer",
+    "app-inventory-editor",
+    "app-finance-viewer",
+    "app-finance-analyst",
+    "app-finance-admin",
+    "app-payroll-clerk",
+    "app-payroll-admin",
+    "app-hr-portal-employee",
+    "app-hr-portal-partner"
+  ],
+  "rules": {
+    "account_before_start_days": 3,
+    "delete_after_days": 30,
+    "leaver_minutes": 15,
+    "sweep_minutes": 5,
+    "timer_max_days": 7
+  }
+}

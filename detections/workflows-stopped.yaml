@@ -1,0 +1,11 @@
+id: workflows-stopped
+name: The workflows have stopped
+description: No sweep for 20 minutes. Leavers would keep their access until the workflows are back.
+kind: scheduled
+frequency: PT5M
+period: PT20M
+severity: High
+tactics: [DefenseEvasion]
+techniques: [T1489]
+entities: []
+group_by: []

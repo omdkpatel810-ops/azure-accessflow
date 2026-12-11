@@ -1,0 +1,24 @@
+[project]
+name = "accessflow"
+version = "1.0.0"
+description = "Joiner, mover and leaver workflows from an HR system to Entra ID, with an audit trail and Sentinel alerts"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["accessflow"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 180
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]  # ruff format keeps code to 180 columns; long lines left are tables in docstrings

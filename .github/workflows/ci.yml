@@ -1,0 +1,105 @@
+# Every push and pull request. Nothing here needs an Azure account or tenant.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python, with Azurite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install -r requirements-dev.txt
+      - name: Azurite, for the storage code
+        run: npx --yes azurite@3.37.0 --silent --inMemoryPersistence --skipApiVersionCheck &
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: company.yaml and the rules are valid
+        run: python -m accessflow check
+      - name: Terraform's inputs are up to date
+        run: python -m accessflow render --check
+      - run: pytest --cov --cov-fail-under=100
+
+  kusto:
+    name: The rules' KQL against their Python twins, on the Kusto engine
+    runs-on: ubuntu-latest
+    services:
+      kusto:
+        image: mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
+        env:
+          ACCEPT_EULA: "Y"
+        ports:
+          - 8080:8080
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python tools/kusto_check.py http://127.0.0.1:8080
+
+  apps:
+    name: Both function apps load with only their requirements
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Package each app the way Deploy does, and import it
+        run: |
+          python -m venv /tmp/app && /tmp/app/bin/pip install --quiet -r requirements.txt
+          for a in hr workflows; do
+            mkdir -p "/tmp/pkg-$a" && cp -r "apps/$a/." accessflow company.yaml requirements.txt "/tmp/pkg-$a/"
+            (cd "/tmp/pkg-$a" && ACCESSFLOW_REPLAY_BEGAN=1800000000 /tmp/app/bin/python -c "import function_app; print('$a loads')")
+          done
+
+  terraform:
+    name: Terraform
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.17.1"
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - name: terraform test (mocked providers)
+        run: terraform test
+
+  lint:
+    name: tflint, Checkov and actionlint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.59.1
+      - run: tflint --init
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: tflint --chdir=infra --config="$PWD/.tflint.hcl" --recursive
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: checkov --directory . --framework terraform github_actions --compact --quiet
+      - name: actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color

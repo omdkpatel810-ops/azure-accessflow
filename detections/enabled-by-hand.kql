@@ -1,0 +1,8 @@
+AuditLogs
+| where OperationName == "Update user"
+| where tostring(InitiatedBy.app.appId) != "{{workflows_app_id}}"
+| mv-expand Target = TargetResources
+| mv-expand Prop = Target.modifiedProperties
+| where tostring(Prop.displayName) == "AccountEnabled" and tostring(Prop.newValue) has "true"
+| extend Upn = tostring(Target.userPrincipalName), Actor = tostring(InitiatedBy.user.userPrincipalName)
+| summarize FirstSeen = min(TimeGenerated) by Upn, Actor

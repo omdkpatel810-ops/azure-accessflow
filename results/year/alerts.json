@@ -1,0 +1,172 @@
+[
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1801990800.0,
+  "UserPrincipalName": "helene.belanger@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1801990800.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1808223900.0,
+  "UserPrincipalName": "siobhan.patel@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1808223900.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1809093600.0,
+  "UserPrincipalName": "tomas.tremblay@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1809093600.0
+ },
+ {
+  "rule": "leaver-signed-in",
+  "name": "A leaver signed in after leaving",
+  "severity": "High",
+  "at": 1811721600.0,
+  "UserPrincipalName": "grace.tremblay@northwind.example.com",
+  "WorkerId": "E1050",
+  "LeftAt": 1811541600.0,
+  "SignIns": 1,
+  "FirstSeen": 1811619360.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1812794400.0,
+  "UserPrincipalName": "hana.patel@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1812794400.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1813917600.0,
+  "UserPrincipalName": "mei.mensah@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1813917600.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1815066000.0,
+  "UserPrincipalName": "oskar.nguyen@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1815066000.0
+ },
+ {
+  "rule": "leaver-signed-in",
+  "name": "A leaver signed in after leaving",
+  "severity": "High",
+  "at": 1815955200.0,
+  "UserPrincipalName": "olivia.wong@northwind.example.com",
+  "WorkerId": "E1159",
+  "LeftAt": 1815516000.0,
+  "SignIns": 4,
+  "FirstSeen": 1815574500.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1816419600.0,
+  "UserPrincipalName": "nadia.singh@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1816419600.0
+ },
+ {
+  "rule": "app-access-by-hand",
+  "name": "App access given by hand",
+  "severity": "High",
+  "at": 1818011100.0,
+  "Upn": "nadia.singh@northwind.example.com",
+  "Group": "app-finance-analyst",
+  "Actor": "it-admin@northwind.example.com",
+  "FirstSeen": 1818011100.0
+ },
+ {
+  "rule": "enabled-by-hand",
+  "name": "An account turned on outside the workflows",
+  "severity": "High",
+  "at": 1818011100.0,
+  "Upn": "nadia.singh@northwind.example.com",
+  "Actor": "it-admin@northwind.example.com",
+  "FirstSeen": 1818011100.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1818244800.0,
+  "UserPrincipalName": "tomas.bouchard@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1818244800.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1819724400.0,
+  "UserPrincipalName": "jeanluc.levesque@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1819724400.0
+ },
+ {
+  "rule": "leaver-signed-in",
+  "name": "A leaver signed in after leaving",
+  "severity": "High",
+  "at": 1821916800.0,
+  "UserPrincipalName": "ethan.bouchard@northwind.example.com",
+  "WorkerId": "E1091",
+  "LeftAt": 1821477600.0,
+  "SignIns": 5,
+  "FirstSeen": 1821536100.0
+ },
+ {
+  "rule": "app-access-by-hand",
+  "name": "App access given by hand",
+  "severity": "High",
+  "at": 1822840800.0,
+  "Upn": "mateo.gagnon@northwind.example.com",
+  "Group": "app-payroll-admin",
+  "Actor": "it-admin@northwind.example.com",
+  "FirstSeen": 1822840800.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1823439600.0,
+  "UserPrincipalName": "olivia.belanger@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1823439600.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1824825600.0,
+  "UserPrincipalName": "kwame.roy@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1824825600.0
+ },
+ {
+  "rule": "disabled-account-signin",
+  "name": "A disabled account tried to sign in",
+  "severity": "Medium",
+  "at": 1825333200.0,
+  "UserPrincipalName": "sofia.wong@northwind.example.com",
+  "Attempts": 1,
+  "FirstSeen": 1825333200.0
+ }
+]

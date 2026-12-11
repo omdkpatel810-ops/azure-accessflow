@@ -1,0 +1,6 @@
+AuditLogs
+| where OperationName == "Add member to group"
+| where tostring(InitiatedBy.app.appId) != "{{workflows_app_id}}"
+| extend Upn = tostring(TargetResources[0].userPrincipalName), Group = tostring(TargetResources[1].displayName), Actor = tostring(InitiatedBy.user.userPrincipalName)
+| where Group startswith "app-"
+| summarize FirstSeen = min(TimeGenerated) by Upn, Group, Actor

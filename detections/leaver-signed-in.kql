@@ -1,0 +1,8 @@
+let leavers = AccessFlow_CL | where Action == "leaver-done" | summarize LeftAt = max(LeftAt) by Upn, WorkerId;
+let enabled = AccessFlow_CL | where Action == "enable" | summarize LastEnabled = max(TimeGenerated) by Upn;
+SigninLogs
+| where ResultType == "0"
+| join kind=inner leavers on $left.UserPrincipalName == $right.Upn
+| join kind=leftouter enabled on Upn
+| where TimeGenerated > LeftAt and (isnull(LastEnabled) or LastEnabled < LeftAt or TimeGenerated < LastEnabled)
+| summarize SignIns = count(), FirstSeen = min(TimeGenerated) by UserPrincipalName, WorkerId, LeftAt

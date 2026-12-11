@@ -1,0 +1,9 @@
+id: disabled-account-signin
+name: A disabled account tried to sign in
+description: Someone, or a saved session's refresh token, tried an account the workflows turned off. Entra refused it; this says who tried.
+kind: nrt
+severity: Medium
+tactics: [InitialAccess]
+techniques: [T1078]
+entities: [{type: Account, identifier: FullName, column: UserPrincipalName}]
+group_by: [Account]

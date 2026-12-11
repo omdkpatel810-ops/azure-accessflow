@@ -1,0 +1,11 @@
+id: leaver-signed-in
+name: A leaver signed in after leaving
+description: A successful sign-in after the worker's last moment of work, before the workflows turned the account off. It happens when HR enters a leaving late; no automation can act before HR does.
+kind: scheduled
+frequency: PT1H
+period: P14D
+severity: High
+tactics: [Persistence]
+techniques: [T1078]
+entities: [{type: Account, identifier: FullName, column: UserPrincipalName}]
+group_by: [Account]

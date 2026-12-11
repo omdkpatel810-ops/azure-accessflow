@@ -1,0 +1,9 @@
+id: app-access-by-hand
+name: App access given by hand
+description: Someone other than the workflows added an account to an app's group. The workflows give app access by job; anything else is undone by the nightly pass, and should be explained.
+kind: nrt
+severity: High
+tactics: [PrivilegeEscalation]
+techniques: [T1098]
+entities: [{type: Account, identifier: FullName, column: Upn}, {type: Account, identifier: Name, column: Actor}]
+group_by: [Account]

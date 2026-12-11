@@ -1,0 +1,11 @@
+id: leaver-overdue
+name: A leaver's access outlived 15 minutes
+description: The workflows took longer than 15 minutes to remove a leaver's access, or a leaving they expected is 15 minutes past with no sign of it done.
+kind: scheduled
+frequency: PT5M
+period: P14D
+severity: Medium
+tactics: [Persistence]
+techniques: [T1078]
+entities: [{type: Account, identifier: Name, column: WorkerId}]
+group_by: [Account]

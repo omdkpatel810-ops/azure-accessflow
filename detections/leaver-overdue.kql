@@ -1,0 +1,7 @@
+let expected = AccessFlow_CL | where Action == "leaver-expected" | summarize DueAt = max(DueAt) by WorkerId;
+let done = AccessFlow_CL | where Action == "leaver-done" | summarize Done = max(TimeGenerated), Outlived = max(OutlivedSeconds) by WorkerId;
+expected
+| join kind=fullouter done on WorkerId
+| extend WorkerId = coalesce(WorkerId, WorkerId1)
+| where ((isnull(Done) or Done < DueAt) and DueAt < ago(15m)) or Outlived > 900
+| project WorkerId, DueAt, Done, Outlived

@@ -1,0 +1,3 @@
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where ResultType == "50057"
+| summarize Attempts = count(), FirstSeen = min(TimeGenerated) by UserPrincipalName

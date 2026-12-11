@@ -1,0 +1,160 @@
+[
+  {
+    "id": "app-access-by-hand",
+    "name": "App access given by hand",
+    "description": "Someone other than the workflows added an account to an app's group. The workflows give app access by job; anything else is undone by the nightly pass, and should be explained.",
+    "kind": "nrt",
+    "severity": "High",
+    "tactics": [
+      "PrivilegeEscalation"
+    ],
+    "techniques": [
+      "T1098"
+    ],
+    "entities": [
+      {
+        "type": "Account",
+        "identifier": "FullName",
+        "column": "Upn"
+      },
+      {
+        "type": "Account",
+        "identifier": "Name",
+        "column": "Actor"
+      }
+    ],
+    "group_by": [
+      "Account"
+    ],
+    "query": "AuditLogs\n| where OperationName == \"Add member to group\"\n| where tostring(InitiatedBy.app.appId) != \"{{workflows_app_id}}\"\n| extend Upn = tostring(TargetResources[0].userPrincipalName), Group = tostring(TargetResources[1].displayName), Actor = tostring(InitiatedBy.user.userPrincipalName)\n| where Group startswith \"app-\"\n| summarize FirstSeen = min(TimeGenerated) by Upn, Group, Actor",
+    "frequency": null,
+    "period": null
+  },
+  {
+    "id": "disabled-account-signin",
+    "name": "A disabled account tried to sign in",
+    "description": "Someone, or a saved session's refresh token, tried an account the workflows turned off. Entra refused it; this says who tried.",
+    "kind": "nrt",
+    "severity": "Medium",
+    "tactics": [
+      "InitialAccess"
+    ],
+    "techniques": [
+      "T1078"
+    ],
+    "entities": [
+      {
+        "type": "Account",
+        "identifier": "FullName",
+        "column": "UserPrincipalName"
+      }
+    ],
+    "group_by": [
+      "Account"
+    ],
+    "query": "union SigninLogs, AADNonInteractiveUserSignInLogs\n| where ResultType == \"50057\"\n| summarize Attempts = count(), FirstSeen = min(TimeGenerated) by UserPrincipalName",
+    "frequency": null,
+    "period": null
+  },
+  {
+    "id": "enabled-by-hand",
+    "name": "An account turned on outside the workflows",
+    "description": "Someone other than the workflows turned an account's sign-in on. The workflows own sign-in for every account they made; the nightly pass will turn it off again.",
+    "kind": "nrt",
+    "severity": "High",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1098"
+    ],
+    "entities": [
+      {
+        "type": "Account",
+        "identifier": "FullName",
+        "column": "Upn"
+      },
+      {
+        "type": "Account",
+        "identifier": "Name",
+        "column": "Actor"
+      }
+    ],
+    "group_by": [
+      "Account"
+    ],
+    "query": "AuditLogs\n| where OperationName == \"Update user\"\n| where tostring(InitiatedBy.app.appId) != \"{{workflows_app_id}}\"\n| mv-expand Target = TargetResources\n| mv-expand Prop = Target.modifiedProperties\n| where tostring(Prop.displayName) == \"AccountEnabled\" and tostring(Prop.newValue) has \"true\"\n| extend Upn = tostring(Target.userPrincipalName), Actor = tostring(InitiatedBy.user.userPrincipalName)\n| summarize FirstSeen = min(TimeGenerated) by Upn, Actor",
+    "frequency": null,
+    "period": null
+  },
+  {
+    "id": "leaver-overdue",
+    "name": "A leaver's access outlived 15 minutes",
+    "description": "The workflows took longer than 15 minutes to remove a leaver's access, or a leaving they expected is 15 minutes past with no sign of it done.",
+    "kind": "scheduled",
+    "severity": "Medium",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1078"
+    ],
+    "entities": [
+      {
+        "type": "Account",
+        "identifier": "Name",
+        "column": "WorkerId"
+      }
+    ],
+    "group_by": [
+      "Account"
+    ],
+    "query": "let expected = AccessFlow_CL | where Action == \"leaver-expected\" | summarize DueAt = max(DueAt) by WorkerId;\nlet done = AccessFlow_CL | where Action == \"leaver-done\" | summarize Done = max(TimeGenerated), Outlived = max(OutlivedSeconds) by WorkerId;\nexpected\n| join kind=fullouter done on WorkerId\n| extend WorkerId = coalesce(WorkerId, WorkerId1)\n| where ((isnull(Done) or Done < DueAt) and DueAt < ago(15m)) or Outlived > 900\n| project WorkerId, DueAt, Done, Outlived",
+    "frequency": "PT5M",
+    "period": "P14D"
+  },
+  {
+    "id": "leaver-signed-in",
+    "name": "A leaver signed in after leaving",
+    "description": "A successful sign-in after the worker's last moment of work, before the workflows turned the account off. It happens when HR enters a leaving late; no automation can act before HR does.",
+    "kind": "scheduled",
+    "severity": "High",
+    "tactics": [
+      "Persistence"
+    ],
+    "techniques": [
+      "T1078"
+    ],
+    "entities": [
+      {
+        "type": "Account",
+        "identifier": "FullName",
+        "column": "UserPrincipalName"
+      }
+    ],
+    "group_by": [
+      "Account"
+    ],
+    "query": "let leavers = AccessFlow_CL | where Action == \"leaver-done\" | summarize LeftAt = max(LeftAt) by Upn, WorkerId;\nlet enabled = AccessFlow_CL | where Action == \"enable\" | summarize LastEnabled = max(TimeGenerated) by Upn;\nSigninLogs\n| where ResultType == \"0\"\n| join kind=inner leavers on $left.UserPrincipalName == $right.Upn\n| join kind=leftouter enabled on Upn\n| where TimeGenerated > LeftAt and (isnull(LastEnabled) or LastEnabled < LeftAt or TimeGenerated < LastEnabled)\n| summarize SignIns = count(), FirstSeen = min(TimeGenerated) by UserPrincipalName, WorkerId, LeftAt",
+    "frequency": "PT1H",
+    "period": "P14D"
+  },
+  {
+    "id": "workflows-stopped",
+    "name": "The workflows have stopped",
+    "description": "No sweep for 20 minutes. Leavers would keep their access until the workflows are back.",
+    "kind": "scheduled",
+    "severity": "High",
+    "tactics": [
+      "DefenseEvasion"
+    ],
+    "techniques": [
+      "T1489"
+    ],
+    "entities": [],
+    "group_by": [],
+    "query": "AccessFlow_CL\n| where Action == \"sweep\"\n| summarize LastSweep = max(TimeGenerated)\n| where isnull(LastSweep) or LastSweep < ago(20m)",
+    "frequency": "PT5M",
+    "period": "PT20M"
+  }
+]

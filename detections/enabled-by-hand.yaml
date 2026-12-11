@@ -1,0 +1,9 @@
+id: enabled-by-hand
+name: An account turned on outside the workflows
+description: Someone other than the workflows turned an account's sign-in on. The workflows own sign-in for every account they made; the nightly pass will turn it off again.
+kind: nrt
+severity: High
+tactics: [Persistence]
+techniques: [T1098]
+entities: [{type: Account, identifier: FullName, column: Upn}, {type: Account, identifier: Name, column: Actor}]
+group_by: [Account]

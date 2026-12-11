@@ -1,0 +1,63 @@
+{
+  "hires": {
+    "count": 65,
+    "done": 65,
+    "median_s": 1.2,
+    "slowest_s": 36.2,
+    "within_15_min": 65,
+    "triggers": {
+      "hr": 1,
+      "sweep": 1,
+      "timer": 63
+    }
+  },
+  "moves": {
+    "count": 37,
+    "done": 37,
+    "median_s": 1.1,
+    "slowest_s": 5.4,
+    "within_15_min": 37,
+    "triggers": {
+      "timer": 37
+    }
+  },
+  "leavers": {
+    "count": 74,
+    "done": 74,
+    "median_s": 2.9,
+    "slowest_s": 46.2,
+    "within_15_min": 74,
+    "triggers": {
+      "hr": 4,
+      "sweep": 2,
+      "timer": 68
+    }
+  },
+  "backdated_leavers_done_after_entry_s": [
+    25.0,
+    28.0,
+    31.0
+  ],
+  "graph": {
+    "requests": 213355,
+    "retries": 4622,
+    "failures": 0
+  },
+  "lost_notices": 1,
+  "onboarding": {
+    "verified": 60,
+    "name_mismatch": 3,
+    "credentials": 60,
+    "credentials_revoked": 27
+  },
+  "leaver_attempts": {
+    "tried": 12,
+    "refused": 12
+  },
+  "log_rows": {
+    "SigninLogs": 42276,
+    "AADNonInteractiveUserSignInLogs": 5,
+    "AuditLogs": 1869,
+    "AccessFlow_CL": 107369
+  }
+}

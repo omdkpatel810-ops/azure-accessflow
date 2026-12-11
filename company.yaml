@@ -1,0 +1,55 @@
+# Northwind Outfitters, a made-up retailer: three stores and a head office in Winnipeg. Its jobs, its apps and
+# their roles, and the access each job gets on day one. `python -m accessflow render` writes the Terraform input
+# (infra/company.json) from this file; CI fails if it's stale.
+
+company: Northwind Outfitters
+upn_domain: northwind.example.com   # Terraform's upn_domain variable replaces it with a domain the tenant owns
+
+locations:
+  hq: Head office
+  polo-park: Polo Park store
+  st-vital: St. Vital store
+  kildonan: Kildonan store
+
+# Each app's roles, lowest first. Someone holding two roles in an app gets the higher one.
+apps:
+  pos: {name: Point of Sale, roles: [cashier, manager]}
+  scheduling: {name: Scheduling, roles: [staff, manager]}
+  inventory: {name: Inventory, roles: [viewer, editor]}
+  finance: {name: Finance, roles: [viewer, analyst, admin]}
+  payroll: {name: Payroll, roles: [clerk, admin]}
+  hr-portal: {name: HR portal, roles: [employee, partner]}
+
+jobs:
+  sales-associate: {title: Sales associate, department: Stores, at: store, access: [pos/cashier, scheduling/staff, hr-portal/employee]}
+  seasonal-associate: {title: Seasonal sales associate, department: Stores, at: store, contractor: true, access: [pos/cashier, scheduling/staff]}
+  key-holder: {title: Key holder, department: Stores, at: store, access: [pos/manager, scheduling/staff, hr-portal/employee]}
+  assistant-manager: {title: Assistant store manager, department: Stores, at: store, access: [pos/manager, scheduling/manager, inventory/viewer, hr-portal/employee]}
+  store-manager: {title: Store manager, department: Stores, at: store, access: [pos/manager, scheduling/manager, inventory/editor, finance/viewer, hr-portal/employee]}
+  buyer: {title: Buyer, department: Merchandising, at: hq, access: [inventory/editor, finance/viewer, hr-portal/employee]}
+  finance-analyst: {title: Financial analyst, department: Finance, at: hq, access: [finance/analyst, hr-portal/employee]}
+  controller: {title: Controller, department: Finance, at: hq, access: [finance/admin, payroll/clerk, hr-portal/employee]}
+  payroll-admin: {title: Payroll administrator, department: People, at: hq, access: [payroll/admin, hr-portal/employee]}
+  hr-partner: {title: HR partner, department: People, at: hq, access: [hr-portal/partner, payroll/clerk]}
+  it-support: {title: IT support analyst, department: IT, at: hq, access: [inventory/viewer, hr-portal/employee]}
+
+# Who works here on 1 January, by job (store jobs are spread across the stores).
+headcount:
+  sales-associate: 96
+  key-holder: 12
+  assistant-manager: 6
+  store-manager: 3
+  buyer: 8
+  finance-analyst: 9
+  controller: 1
+  payroll-admin: 4
+  hr-partner: 6
+  it-support: 5
+  seasonal-associate: 13
+
+rules:
+  account_before_start_days: 3   # the account exists (off, no access) this long before day one
+  delete_after_days: 30          # a leaver's account is deleted this long after they go
+  leaver_minutes: 15             # a leaver's access must be gone within this
+  sweep_minutes: 5
+  timer_max_days: 7              # a queue message can be hidden for at most 7 days
