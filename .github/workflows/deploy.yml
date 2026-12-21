@@ -18,6 +18,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: vars.AZURE_CLIENT_ID != '' # skipped until Azure is connected (see the README's Deploying section)
     runs-on: ubuntu-latest
     environment: production
     strategy:
@@ -31,7 +32,7 @@ jobs:
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - name: Package the app with the accessflow package beside it
-        run: mkdir -p pkg && cp -r "apps/${{ matrix.app }}/." accessflow company.yaml requirements.txt pkg/
+        run: mkdir -p pkg && cp -R "apps/${{ matrix.app }}/." accessflow company.yaml requirements.txt pkg/
       - uses: Azure/functions-action@v1
         with:
           app-name: ${{ matrix.app == 'hr' && vars.HR_APP || vars.WORKFLOWS_APP }}

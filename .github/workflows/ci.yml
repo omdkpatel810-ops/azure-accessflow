@@ -22,7 +22,10 @@ jobs:
           node-version: "22"
       - run: pip install -r requirements-dev.txt
       - name: Azurite, for the storage code
-        run: npx --yes azurite@3.37.0 --silent --inMemoryPersistence --skipApiVersionCheck &
+        run: |
+          npx --yes azurite@3.37.0 --silent --inMemoryPersistence --skipApiVersionCheck &
+          for _ in $(seq 90); do nc -z 127.0.0.1 10002 && nc -z 127.0.0.1 10000 && exit 0; sleep 1; done
+          echo "Azurite didn't start" && exit 1
       - run: ruff check .
       - run: ruff format --check .
       - name: company.yaml and the rules are valid
@@ -61,7 +64,7 @@ jobs:
         run: |
           python -m venv /tmp/app && /tmp/app/bin/pip install --quiet -r requirements.txt
           for a in hr workflows; do
-            mkdir -p "/tmp/pkg-$a" && cp -r "apps/$a/." accessflow company.yaml requirements.txt "/tmp/pkg-$a/"
+            mkdir -p "/tmp/pkg-$a" && cp -R "apps/$a/." accessflow company.yaml requirements.txt "/tmp/pkg-$a/"
             (cd "/tmp/pkg-$a" && ACCESSFLOW_REPLAY_BEGAN=1800000000 /tmp/app/bin/python -c "import function_app; print('$a loads')")
           done
 
