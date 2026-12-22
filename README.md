@@ -13,6 +13,8 @@ Graph and Verified ID that the real clients talk to over HTTP. The Sentinel rule
 the year's logs, and CI runs each rule's KQL against its twin on the Kusto engine; the Azure storage code
 runs on Azurite. Deploying needs an Azure subscription and an Entra tenant with Entra ID P1.
 
+![Demo: the checks, then a simulated year of hires, moves and leavers, and how the workflows did (real output, sped up)](docs/demo.gif)
+
 ![74 leavers in 2027, every one's access gone within 46 seconds](docs/year.png)
 
 *Every leaver of the simulated year, by how long their access outlived them, counted from their last moment
@@ -190,6 +192,7 @@ python -m accessflow render --check     # Terraform's inputs match them
 python -m accessflow year               # milestones 1 to 4, a year in about a minute: results/year/, docs/year.png
 npx azurite --inMemoryPersistence &     # for the storage tests
 pytest                                  # everything, 100% coverage
+python scripts/make_demo_gif.py         # docs/demo.gif, the demo above, recorded from real output
 ```
 
 The Kusto check needs the Kusto emulator, which CI runs as a container:

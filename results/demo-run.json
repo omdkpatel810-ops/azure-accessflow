@@ -1,0 +1,92 @@
+[
+ {
+  "command": "python -m accessflow check",
+  "seconds": 0.0713560829999551,
+  "lines": [
+   [
+    0.061191202999907546,
+    "company.yaml is valid: 11 jobs, 6 apps, 13 groups; 6 rules"
+   ]
+  ]
+ },
+ {
+  "command": "python -m accessflow year",
+  "seconds": 70.91844102799996,
+  "lines": [
+   [
+    70.75912609,
+    "74 of 74 leavers' access gone within 15 minutes (median 2.9 s, slowest 46.2 s); 18 alerts"
+   ]
+  ]
+ },
+ {
+  "command": "sed -n \"/How the workflows did/,/Log rows/p\" results/year/report.md",
+  "seconds": 0.0036242140000695144,
+  "lines": [
+   [
+    0.0031369030000405473,
+    "## How the workflows did"
+   ],
+   [
+    0.003148413000076289,
+    ""
+   ],
+   [
+    0.0031497400000262132,
+    "Measured from the Graph stand-in's own state after every run, from each worker's last moment of work (or HR's entry, if later)."
+   ],
+   [
+    0.0031518179999920903,
+    ""
+   ],
+   [
+    0.0031528660000503805,
+    "| | Count | Done | Median | Slowest | Within 15 minutes | Done by |"
+   ],
+   [
+    0.0031538599999976213,
+    "|---|---:|---:|---:|---:|---:|---|"
+   ],
+   [
+    0.0031545230000347146,
+    "| Hires: account on, with the job's groups | 65 | 65 | 1.2 s | 36.2 s | 65 | HR's notice 1, the 5-minute sweep 1, a timer the workflows set 63 |"
+   ],
+   [
+    0.0031555100000559833,
+    "| Moves: the new job's groups | 37 | 37 | 1.1 s | 5.4 s | 37 | a timer the workflows set 37 |"
+   ],
+   [
+    0.003156338000053438,
+    "| Leavers: all access gone | 74 | 74 | 2.9 s | 46.2 s | 74 | HR's notice 4, the 5-minute sweep 2, a timer the workflows set 68 |"
+   ],
+   [
+    0.003157014000066738,
+    ""
+   ],
+   [
+    0.003157360000045628,
+    "- Leavings HR entered late, each done this long after HR entered it: 25.0 s, 28.0 s, 31.0 s."
+   ],
+   [
+    0.0031581770000457254,
+    "- Graph: 213,355 requests, 4,622 retries (2% throttled on purpose, new accounts 4 s to appear), 0 failures."
+   ],
+   [
+    0.0031590110000934146,
+    "- HR notices lost on purpose (1 in 100): 1."
+   ],
+   [
+    0.0031601610000961955,
+    "- Onboarding: 60 hires verified and given a pass; 3 sent to HR because their ID didn't match; 60 employee credentials issued, 27 revoked when their holders left."
+   ],
+   [
+    0.0031609760000037568,
+    "- Leavers who tried their old account: 12, all refused: True."
+   ],
+   [
+    0.003161776000069949,
+    "- Log rows: SigninLogs 42,276, AADNonInteractiveUserSignInLogs 5, AuditLogs 1,869, AccessFlow_CL 107,369."
+   ]
+  ]
+ }
+]
